@@ -101,7 +101,17 @@ body{background:#fff1d1}
 <link rel="stylesheet" href="speed-background.css">
 <script>document.documentElement.classList.add('fullCssReady')</script>
 <link rel="preload" as="image" href="assets/home-slides/home-v30-01-brownie-pack.webp" fetchpriority="high">
-<link rel="stylesheet" href="mobile-nav-v94.css"><script defer src="mobile-nav-v94.js"></script></head>
+<link rel="stylesheet" href="mobile-nav-v94.css"><script defer src="mobile-nav-v94.js"></script><style id="nx-client-motion">
+@keyframes nxClientRise{from{translate:0 16px;opacity:.76}to{translate:0 0;opacity:1}}
+@keyframes nxClientPhoto{from{scale:1.035}to{scale:1}}
+@media(prefers-reduced-motion:no-preference){
+.homeSlideTextPanel .heroPanelBrand,.homeSlideTextPanel .heroEyebrow,.homeSlideTextPanel .homeHeroActions,.homeSlideTextPanel .homeHeroStats{animation:nxClientRise .72s cubic-bezier(.2,.75,.2,1) both}
+.nx-client-enter{animation:nxClientRise .78s cubic-bezier(.2,.75,.2,1) both;animation-delay:var(--nx-client-delay,0ms)}
+.homeSlideVisual{isolation:isolate}.homeSlideVisual::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 24%,#ffd89c14 50%,transparent 76%);opacity:.65}.homeSlideNav,.homeSlideDots{z-index:3}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.mealMain img,.deliveryFoodFrame img{transition:scale .65s cubic-bezier(.2,.7,.2,1)}.mealMain:hover img,.deliveryFoodFrame:hover img{scale:1.045}}
+</style>
+</head>
 <body>
 <div class="stickyHeaderShellV83">
 <nav class="siteNav siteNavV81" data-edit-section="header-logo">
@@ -295,4 +305,7 @@ A restaurant that feels like home.</p>
 })();
 </script>
 
-<div style="text-align:center;font-size:11px;color:#888;padding:8px 0;">Designed by <a href="https://ajaynxt.com/" target="_blank" rel="noopener" style="color:#222;text-decoration:none;font-weight:600;">ajaynxt.com</a></div></body></html>
+<div style="text-align:center;font-size:11px;color:#888;padding:8px 0;">Designed by <a href="https://ajaynxt.com/" target="_blank" rel="noopener" style="color:#222;text-decoration:none;font-weight:600;">ajaynxt.com</a></div><script id="nx-client-motion-script">
+(()=>{"use strict";if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const targets=[...document.querySelectorAll(".cakeShowcase .sectionTitle,.categoryShowcase .sideIntro,.mealShowcase .mealText,.sweetShelf .sweetPanel,.deliveryBlock .deliveryText,.stories h2,.reviews h2,.visit h2")];const observer=new IntersectionObserver(entries=>{let i=0;for(const e of entries){if(!e.isIntersecting)continue;observer.unobserve(e.target);e.target.style.setProperty("--nx-client-delay",Math.min(i++*65,195)+"ms");e.target.classList.add("nx-client-enter");e.target.addEventListener("animationend",()=>{e.target.classList.remove("nx-client-enter");e.target.style.removeProperty("--nx-client-delay")},{once:true})}},{threshold:.12});targets.forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.85)observer.observe(el)});})();
+</script>
+</body></html>
